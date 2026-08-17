@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4FC3F7" />
+  <title>Tiếng Đức A1 cùng Cinnamoroll</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Floating clouds decoration -->
+  <div class="sky" aria-hidden="true">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+  </div>
+
+  <div id="app">
+    <!-- ========== HOME SCREEN ========== -->
+    <section id="screen-home" class="screen active">
+      <header class="home-header">
+        <div class="badge-counter" id="badge-counter" title="Huy hiệu đã nhận">
+          <img src="images/cinnamoroll-badge.png" alt="" class="badge-mini" />
+          <span id="badge-count">0</span>/7
+        </div>
+      </header>
+
+      <div class="hero">
+        <div class="hero-mascot-wrap">
+          <img
+            src="images/cinnamoroll.png"
+            alt="Cinnamoroll"
+            class="hero-mascot bounce-soft"
+            id="home-mascot"
+          />
+          <div class="speech-bubble" id="home-bubble">
+            Hallo! Học tiếng Đức vui lắm nè! 💙
+          </div>
+        </div>
+        <h1 class="app-title">
+          <span class="title-line">Tiếng Đức A1</span>
+          <span class="title-sub">cùng Cinnamoroll</span>
+        </h1>
+        <p class="app-tagline">Schritte plus Neu · A1.1 · 7 Lektion</p>
+      </div>
+
+      <div class="lektion-grid" id="lektion-grid" role="list">
+        <!-- filled by JS -->
+      </div>
+
+      <footer class="home-footer">
+        <p>Dành cho bé yêu ✨ Học – Luyện – Kiểm tra</p>
+      </footer>
+    </section>
+
+    <!-- ========== LEKTION HUB ========== -->
+    <section id="screen-lektion" class="screen">
+      <header class="topbar">
+        <button class="btn-icon" id="btn-back-home" aria-label="Về trang chủ">←</button>
+        <div class="topbar-title">
+          <span class="lek-label" id="lek-label">Lektion 1</span>
+          <span class="lek-name" id="lek-name">Guten Tag!</span>
+        </div>
+        <div class="topbar-spacer"></div>
+      </header>
+
+      <div class="lek-hero">
+        <img src="images/cinnamoroll.png" alt="" class="lek-mascot" id="lek-mascot" />
+        <p class="lek-intro" id="lek-intro">Cùng Cinnamoroll học chào hỏi nhé!</p>
+      </div>
+
+      <div class="mode-cards">
+        <button class="mode-card mode-learn" data-mode="learn">
+          <span class="mode-emoji">📖</span>
+          <span class="mode-title">Học</span>
+          <span class="mode-desc">Từ vựng & mẫu câu</span>
+        </button>
+        <button class="mode-card mode-practice" data-mode="practice">
+          <span class="mode-emoji">🎤</span>
+          <span class="mode-title">Luyện</span>
+          <span class="mode-desc">Nói & nghe phát âm</span>
+        </button>
+        <button class="mode-card mode-test" data-mode="test">
+          <span class="mode-emoji">⭐</span>
+          <span class="mode-title">Kiểm tra</span>
+          <span class="mode-desc">Làm bài lấy huy hiệu</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== LEARN SCREEN ========== -->
+    <section id="screen-learn" class="screen">
+      <header class="topbar">
+        <button class="btn-icon btn-back-lek" aria-label="Quay lại">←</button>
+        <div class="topbar-title">
+          <span class="lek-label">📖 Học</span>
+          <span class="lek-name" id="learn-title">Từ vựng</span>
+        </div>
+        <div class="progress-pill" id="learn-progress">1/10</div>
+      </header>
+
+      <div class="card-stage">
+        <div class="vocab-card" id="vocab-card">
+          <div class="vocab-emoji" id="vocab-emoji">👋</div>
+          <div class="vocab-de" id="vocab-de">Hallo!</div>
+          <div class="vocab-vi" id="vocab-vi">Xin chào!</div>
+          <div class="vocab-hint" id="vocab-hint">dùng khi gặp bạn bè</div>
+          <button class="btn-speak" id="btn-speak-vocab" aria-label="Nghe phát âm">
+            🔊 Nghe Cinnamoroll đọc
+          </button>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-secondary" id="btn-learn-prev">← Trước</button>
+        <button class="btn btn-primary" id="btn-learn-next">Tiếp →</button>
+      </div>
+    </section>
+
+    <!-- ========== PRACTICE SCREEN ========== -->
+    <section id="screen-practice" class="screen">
+      <header class="topbar">
+        <button class="btn-icon btn-back-lek" aria-label="Quay lại">←</button>
+        <div class="topbar-title">
+          <span class="lek-label">🎤 Luyện</span>
+          <span class="lek-name" id="practice-title">Phát âm</span>
+        </div>
+        <div class="progress-pill" id="practice-progress">1/8</div>
+      </header>
+
+      <div class="card-stage">
+        <div class="practice-card">
+          <img
+            src="images/cinnamoroll.png"
+            alt=""
+            class="practice-mascot"
+            id="practice-mascot"
+          />
+          <p class="practice-prompt" id="practice-prompt">Hãy nói to câu này:</p>
+          <div class="practice-phrase" id="practice-phrase">Hallo!</div>
+          <div class="practice-meaning" id="practice-meaning">Xin chào!</div>
+
+          <div class="practice-actions">
+            <button class="btn btn-secondary btn-sm" id="btn-hear-phrase">🔊 Nghe mẫu</button>
+            <button class="btn btn-mic" id="btn-mic" aria-label="Nhấn để nói">
+              <span class="mic-icon">🎙️</span>
+              <span class="mic-label">Nhấn để nói</span>
+            </button>
+          </div>
+
+          <div class="speech-result" id="speech-result" hidden>
+            <div class="heard-label">Cinnamoroll nghe được:</div>
+            <div class="heard-text" id="heard-text">—</div>
+            <div class="speech-feedback" id="speech-feedback"></div>
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-self-ok"
+            id="btn-self-ok"
+            hidden
+          >
+            ✓ Mình đọc đúng rồi
+          </button>
+
+          <p class="speech-tip" id="speech-tip">
+            💡 Bật micro và nói rõ ràng. Chrome/Edge hỗ trợ tốt nhất.
+          </p>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-secondary" id="btn-practice-prev">← Trước</button>
+        <button class="btn btn-primary" id="btn-practice-next">Tiếp →</button>
+      </div>
+    </section>
+
+    <!-- ========== TEST SCREEN ========== -->
+    <section id="screen-test" class="screen">
+      <header class="topbar">
+        <button class="btn-icon btn-back-lek" aria-label="Quay lại">←</button>
+        <div class="topbar-title">
+          <span class="lek-label">⭐ Kiểm tra</span>
+          <span class="lek-name" id="test-title">Lektion 1</span>
+        </div>
+        <div class="progress-pill" id="test-progress">1/8</div>
+      </header>
+
+      <div class="score-bar">
+        <div class="score-fill" id="score-fill"></div>
+      </div>
+      <div class="score-text">Đúng: <strong id="score-correct">0</strong> / <span id="score-total">8</span></div>
+
+      <div class="card-stage">
+        <div class="test-card" id="test-card">
+          <img
+            src="images/cinnamoroll.png"
+            alt=""
+            class="test-mascot"
+            id="test-mascot"
+          />
+          <div class="test-q-type" id="test-q-type">Chọn nghĩa đúng</div>
+          <div class="test-question" id="test-question">Hallo nghĩa là gì?</div>
+          <div class="test-options" id="test-options">
+            <!-- buttons filled by JS -->
+          </div>
+          <div class="test-feedback" id="test-feedback" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== BADGE / RESULT MODAL ========== -->
+    <div id="modal-overlay" class="modal-overlay" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <img src="images/cinnamoroll-badge.png" alt="" class="modal-mascot" id="modal-mascot" />
+        <h2 id="modal-title">Xuất sắc!</h2>
+        <p id="modal-message">Con đã hoàn thành Lektion 1!</p>
+        <div class="modal-score" id="modal-score"></div>
+        <div class="modal-badge" id="modal-badge" hidden>
+          <span class="badge-glow">🏅</span>
+          <span>Huy hiệu mới!</span>
+        </div>
+        <button class="btn btn-primary btn-lg" id="modal-close">Về bài học</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/sounds.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
